@@ -6,7 +6,9 @@ export class RelayClient {
   private cb: (m: ClientMessage) => void = () => {};
   constructor(url: string, deviceToken: string, inject?: WebSocket) {
     this.ws = inject ?? new WebSocket(url);
-    this.ws.on?.("open", () => this.raw({ type: "daemon.hello", deviceToken, role: "daemon" } as any));
+    const hello = () => this.raw({ type: "daemon.hello", deviceToken, role: "daemon" } as any);
+    this.ws.on?.("open", hello);
+    if ((this.ws as any).readyState === 1) hello();
     this.ws.on?.("message", (d: any) => this.handleRaw(d.toString()));
   }
   private raw(m: any) { this.ws.send(encode(m)); }

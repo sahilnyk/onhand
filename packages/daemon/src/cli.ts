@@ -17,8 +17,12 @@ process.stdin.setRawMode?.(true);
 process.stdin.on("data", (d) => session.write(d.toString()));
 
 const RELAY = process.env.RELAY_URL ?? "ws://localhost:8080";
-const deviceToken = process.env.DEVICE_TOKEN!;
-const pairingToken = process.env.PAIRING_TOKEN!;
+const deviceToken = process.env.DEVICE_TOKEN;
+const pairingToken = process.env.PAIRING_TOKEN;
+if (!deviceToken || !pairingToken) {
+  console.error("Set DEVICE_TOKEN and PAIRING_TOKEN env vars (get them from the relay).");
+  process.exit(1);
+}
 const relay = new RelayClient(RELAY, deviceToken);
 relay.send({ type: "terminal.add", id: session.id, title: cmd.join(" ") });
 session.onData((c) => { relay.send({ type: "terminal.data", id: session.id, chunk: c }); });
