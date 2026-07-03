@@ -25,6 +25,7 @@ export function startAgent(cmd: string, args: string[]): void {
     relay.send({ type: "terminal.data", id: session.id, chunk: combined });
   });
   session.onData((c) => batcher.push(c));
+  session.onExit(() => { batcher.flush(); });
   status.onChange((s) => relay.send({ type: "terminal.status", id: session.id, status: s }));
   relay.onClientMessage((m) => { if (m.type === "input" && m.id === session.id) session.write(m.text); });
   QR.generate(JSON.stringify({ relay: RELAY, pairingToken }), { small: true });
