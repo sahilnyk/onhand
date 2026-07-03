@@ -2,6 +2,7 @@ import { PtySession } from "./pty-session";
 import { StatusTracker } from "./status";
 import QR from "qrcode-terminal";
 import { RelayClient } from "./relay-client";
+import { OutputBatcher } from "./output-batcher";
 
 export function startAgent(cmd: string, args: string[]): void {
   const session = new PtySession(cmd, args);
@@ -20,7 +21,10 @@ export function startAgent(cmd: string, args: string[]): void {
   }
   const relay = new RelayClient(RELAY, deviceToken);
   relay.send({ type: "terminal.add", id: session.id, title: [cmd, ...args].join(" ") });
-  session.onData((c) => { relay.send({ type: "terminal.data", id: session.id, chunk: c }); });
+  const batcher = new OutputBatcher(40, (combined) => {
+    relay.send({ type: "terminal.data", id: session.id, chunk: combined });
+  });
+  session.onData((c) => batcher.push(c));
   status.onChange((s) => relay.send({ type: "terminal.status", id: session.id, status: s }));
   relay.onClientMessage((m) => { if (m.type === "input" && m.id === session.id) session.write(m.text); });
   QR.generate(JSON.stringify({ relay: RELAY, pairingToken }), { small: true });
