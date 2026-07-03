@@ -3,7 +3,12 @@ export type Term = { title: string; status: TerminalStatus; buffer: string };
 export type State = { terminals: Record<string, Term>; focusedId: string | null };
 export const initial: State = { terminals: {}, focusedId: null };
 
-export function reduce(s: State, m: ServerMessage): State {
+export type Action = ServerMessage | { type: "focus"; id: string };
+
+export function reduce(s: State, m: Action): State {
+  if (m.type === "focus") {
+    return s.terminals[m.id] ? { ...s, focusedId: m.id } : s;
+  }
   switch (m.type) {
     case "terminal.add":
       return { terminals: { ...s.terminals, [m.id]: { title: m.title, status: "ready", buffer: "" } }, focusedId: s.focusedId ?? m.id };

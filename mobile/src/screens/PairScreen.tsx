@@ -31,7 +31,12 @@ export function PairScreen({ onPaired }: { onPaired: (relay: string, token: stri
           ws.onopen = () => ws.send(encode({ type: "pair.request", pairingToken, role: "phone" } as any));
           ws.onmessage = async (e) => {
             const m = decode(String(e.data));
-            if (m.type === "paired") { await SecureStore.setItemAsync("deviceToken", m.deviceToken); ws.close(); onPaired(relay, m.deviceToken); }
+            if (m.type === "paired") {
+              await SecureStore.setItemAsync("deviceToken", m.deviceToken);
+              await SecureStore.setItemAsync("relay", relay);
+              ws.close();
+              onPaired(relay, m.deviceToken);
+            }
           };
           ws.onerror = () => {
             setError("Could not reach relay");

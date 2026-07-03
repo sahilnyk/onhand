@@ -1,20 +1,22 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from "react";
+import * as SecureStore from "expo-secure-store";
+import { PairScreen } from "./src/screens/PairScreen";
+import { GridScreen } from "./src/screens/GridScreen";
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+  const [sess, setSess] = useState<{ relay: string; token: string } | null>(null);
+  const [loading, setLoading] = useState(true);
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+  useEffect(() => {
+    (async () => {
+      const token = await SecureStore.getItemAsync("deviceToken");
+      const relay = await SecureStore.getItemAsync("relay");
+      if (token && relay) setSess({ relay, token });
+      setLoading(false);
+    })();
+  }, []);
+
+  if (loading) return null;
+  if (!sess) return <PairScreen onPaired={(relay, token) => setSess({ relay, token })} />;
+  return <GridScreen relay={sess.relay} token={sess.token} />;
+}
