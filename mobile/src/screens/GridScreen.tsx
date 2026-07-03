@@ -13,9 +13,11 @@ export function GridScreen({ relay, token }: { relay: string; token: string }) {
 
   const move = (d: number) => {
     const ids = Object.keys(state.terminals);
-    const i = ids.indexOf(state.focusedId ?? "");
+    if (ids.length === 0) return;
+    const cur = ids.indexOf(state.focusedId ?? "");
+    const i = cur === -1 ? 0 : cur;
     const n = ids[(i + d + ids.length) % ids.length];
-    if (n) dispatch({ type: "focus", id: n });
+    dispatch({ type: "focus", id: n });
   };
 
   useVolumeGestures({
