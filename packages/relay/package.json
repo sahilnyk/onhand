@@ -1,0 +1,17 @@
+{
+  "name": "@agentremote/relay",
+  "version": "0.0.1",
+  "main": "src/server.ts",
+  "scripts": { "test": "jest" },
+  "dependencies": {
+    "ws": "*",
+    "@agentremote/protocol": "^0.0.1"
+  },
+  "devDependencies": {
+    "jest": "^29",
+    "ts-jest": "^29",
+    "@types/jest": "^29",
+    "@types/ws": "*",
+    "typescript": "^5"
+  }
+}
