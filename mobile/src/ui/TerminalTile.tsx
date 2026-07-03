@@ -9,16 +9,18 @@ export function TerminalTile({ term, focused }: { term: Term; focused: boolean }
   const pulseAnim = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
-    if (term.status === "input") {
-      Animated.loop(
-        Animated.sequence([
-          Animated.timing(pulseAnim, { toValue: 1.4, duration: 800, useNativeDriver: false }),
-          Animated.timing(pulseAnim, { toValue: 1, duration: 800, useNativeDriver: false }),
-        ])
-      ).start();
-    } else {
+    if (term.status !== "input") {
       pulseAnim.setValue(1);
+      return;
     }
+    const anim = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulseAnim, { toValue: 1.4, duration: 800, useNativeDriver: false }),
+        Animated.timing(pulseAnim, { toValue: 1, duration: 800, useNativeDriver: false }),
+      ])
+    );
+    anim.start();
+    return () => anim.stop();
   }, [term.status, pulseAnim]);
 
   return (
