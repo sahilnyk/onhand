@@ -1,0 +1,8 @@
+{
+  "name": "@agentremote/daemon",
+  "version": "0.0.1",
+  "main": "src/index.ts",
+  "scripts": { "test": "jest" },
+  "devDependencies": { "jest": "^29", "ts-jest": "^29", "@types/jest": "^29", "typescript": "^5" },
+  "dependencies": { "node-pty": "^1.0.0", "@agentremote/protocol": "^0.0.1" }
+}
