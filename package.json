@@ -1,0 +1,5 @@
+{
+  "name": "wakytaki",
+  "private": true,
+  "workspaces": ["packages/*"]
+}
