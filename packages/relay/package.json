@@ -2,7 +2,10 @@
   "name": "@agentremote/relay",
   "version": "0.0.1",
   "main": "src/server.ts",
-  "scripts": { "test": "jest" },
+  "scripts": {
+    "test": "jest",
+    "start": "ts-node src/server.ts"
+  },
   "dependencies": {
     "ws": "*",
     "@agentremote/protocol": "^0.0.1"
@@ -12,6 +15,7 @@
     "ts-jest": "^29",
     "@types/jest": "^29",
     "@types/ws": "*",
+    "ts-node": "^10",
     "typescript": "^5"
   }
 }
