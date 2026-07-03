@@ -2,6 +2,10 @@
   "name": "@agentremote/daemon",
   "version": "0.0.1",
   "main": "src/index.ts",
+  "bin": {
+    "ar": "src/bin-ar.ts",
+    "agentremote": "src/cli.ts"
+  },
   "scripts": {
     "test": "jest"
   },
